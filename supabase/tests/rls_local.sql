@@ -12,7 +12,7 @@ end $$;
 -- Usuário A cria workspace e um produto de teste
 set role authenticated;
 select pg_temp.como('00000000-0000-0000-0000-00000000000a');
-insert into public.workspaces (nome) values ('WS teste A');
+insert into public.workspaces (nome) values ('WS teste A') returning id \gset ret_
 select 'dono automatico: ' || case when count(*) = 1 then 'OK' else 'FALHA' end
   from public.workspace_membros where papel = 'dono';
 select 'config padrao: ' || case when count(*) = 1 then 'OK' else 'FALHA' end from public.configuracoes;
@@ -47,6 +47,9 @@ select * from private.credenciais;
 select public.backend_obter_credenciais(gen_random_uuid());
 \echo 'Esperado ERRO (pegar tarefas):'
 select * from public.backend_pegar_tarefas(1);
+
+\echo 'Esperado ERRO (truncate ignoraria RLS):'
+truncate public.produtos cascade;
 
 -- anon não lê nada
 set role anon;
