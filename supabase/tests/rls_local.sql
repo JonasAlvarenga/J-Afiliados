@@ -16,7 +16,7 @@ insert into public.workspaces (nome) values ('WS teste A') returning id \gset re
 select 'dono automatico: ' || case when count(*) = 1 then 'OK' else 'FALHA' end
   from public.workspace_membros where papel = 'dono';
 select 'config padrao: ' || case when count(*) = 1 then 'OK' else 'FALHA' end from public.configuracoes;
-insert into public.produtos (workspace_id, nome) select id, 'TESTE LOCAL' from public.workspaces;
+insert into public.produtos (workspace_id, nome, plataforma) select id, 'TESTE LOCAL', 'tiktok_shop' from public.workspaces;
 select 'auditoria gravada: ' || case when count(*) = 1 then 'OK' else 'FALHA' end from public.auditoria;
 
 -- Usuário B não vê nada de A
@@ -29,7 +29,7 @@ select id as ws_a from public.workspaces \gset
 set role authenticated;
 select pg_temp.como('00000000-0000-0000-0000-00000000000b');
 \echo 'Esperado ERRO (B escrevendo em A):'
-insert into public.produtos (workspace_id, nome) values (:'ws_a', 'invasao');
+insert into public.produtos (workspace_id, nome, plataforma) values (:'ws_a', 'invasao', 'shopee');
 
 -- A não consegue publicar sem aprovação nem mexer em logs
 select pg_temp.como('00000000-0000-0000-0000-00000000000a');
