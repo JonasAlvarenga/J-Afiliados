@@ -1,0 +1,14 @@
+# Configuração do Supabase CLI para o projeto J Afiliados (guvomusjvqyjrcnezumm).
+project_id = "guvomusjvqyjrcnezumm"
+
+# As funções validam o token do usuário dentro do código (auth.getUser) e
+# conferem o papel no workspace, o que funciona com as chaves JWT novas e
+# legadas. Por isso a verificação automática do gateway fica desligada.
+[functions.integracoes]
+verify_jwt = false
+
+[functions.pesquisar-produtos]
+verify_jwt = false
+
+[functions.importar-candidatos]
+verify_jwt = false

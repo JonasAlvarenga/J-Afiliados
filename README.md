@@ -23,6 +23,22 @@ Migrations versionadas em `supabase/migrations/` (ordem pelo prefixo de data):
 | 012 automacoes | automações com pausar/retomar, execuções, eventos de publicação, anti-duplicidade |
 | 013 pesquisa_cliques_financeiro | pesquisas e candidatos, cliques, custos, views financeiras e de desempenho |
 | 014 historico_precos_relogio | histórico de preços aceita 2 mudanças na mesma transação |
+| 015 integracoes_selecao | integrações (credenciais no Vault), `selecionar_candidato()`, comparação histórica |
+
+## Pesquisa de produtos (Edge Functions)
+
+| Função | Quem pode | O que faz |
+| --- | --- | --- |
+| `integracoes` | dono (salvar) / editor (testar) | Guarda App ID + Secret da Shopee Afiliados no Vault e testa a conexão |
+| `pesquisar-produtos` | dono, editor | Busca na Shopee Affiliate Open API (`productOfferV2`), pontua e salva os candidatos |
+| `importar-candidatos` | dono, editor | Importa planilha exportada da central de afiliados (TikTok Shop etc.) com mapeamento de colunas |
+
+Fontes e limites:
+- **Shopee**: API oficial de afiliados do Brasil (`https://open-api.affiliate.shopee.com.br/graphql`). Credenciais em affiliate.shopee.com.br → Open API. A assinatura segue a documentação do painel e é validada no primeiro uso real.
+- **TikTok Shop**: busca automática exige aprovação no TikTok Shop Partner Center (Affiliate Creator API). Sem aprovação, usa-se a importação por planilha. A Research API do TikTok não é usada (é só para pesquisa acadêmica sem fins comerciais).
+- Pontuação (0–100) em `_shared/pontuacao.ts`: só critérios com dado real entram; os ausentes são listados e a confiança informa quanto do peso teve dado.
+
+Testes das funções: `node --experimental-strip-types --test supabase/functions/_shared/tests/modulos.test.ts`
 
 Regra de dados: preço, comissão, vendas e avaliação só entram com a fonte que os
 forneceu (`api_oficial`, `csv` ou `manual`); valor desconhecido fica `NULL`.
@@ -37,4 +53,4 @@ Regras de segurança:
 - Tokens só no Vault; funções `backend_*` executáveis apenas pelo `service_role`.
 - `service_role` e chaves de API vivem apenas nos secrets das Edge Functions. O frontend usa somente a URL do projeto e a publishable/anon key.
 
-Testes locais: `supabase/tests/local_stubs.sql` + `rls_local.sql` + `rls_local_2.sql` (Postgres descartável; não aplicar no Supabase).
+Testes locais: `supabase/tests/local_stubs.sql` + `rls_local.sql`, `rls_local_2.sql`, `rls_local_3.sql` (Postgres descartável; não aplicar no Supabase).
