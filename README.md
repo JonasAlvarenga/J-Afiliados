@@ -24,6 +24,11 @@ Migrations versionadas em `supabase/migrations/` (ordem pelo prefixo de data):
 | 013 pesquisa_cliques_financeiro | pesquisas e candidatos, cliques, custos, views financeiras e de desempenho |
 | 014 historico_precos_relogio | histórico de preços aceita 2 mudanças na mesma transação |
 | 015 integracoes_selecao | integrações (credenciais no Vault), `selecionar_candidato()`, comparação histórica |
+| 016 videos_ia | descrição/hashtags/avisos no roteiro, arquivos do vídeo, status `aguardando_montagem`, upload do vídeo montado |
+
+## Vídeos com IA
+
+Ver [`docs/videos.md`](docs/videos.md): roteiro e narração com Gemini (plano gratuito), legendas pelas pausas do áudio e montagem 9:16 no navegador. Única chave: `GEMINI_API_KEY` nos secrets das Edge Functions.
 
 ## Pesquisa de produtos (Edge Functions)
 
@@ -53,4 +58,4 @@ Regras de segurança:
 - Tokens só no Vault; funções `backend_*` executáveis apenas pelo `service_role`.
 - `service_role` e chaves de API vivem apenas nos secrets das Edge Functions. O frontend usa somente a URL do projeto e a publishable/anon key.
 
-Testes locais: `supabase/tests/local_stubs.sql` + `rls_local.sql`, `rls_local_2.sql`, `rls_local_3.sql` (Postgres descartável; não aplicar no Supabase).
+Testes locais: `supabase/tests/local_stubs.sql` + `rls_local.sql`, `rls_local_2.sql`, `rls_local_3.sql`, `rls_local_4.sql` (Postgres descartável; não aplicar no Supabase).

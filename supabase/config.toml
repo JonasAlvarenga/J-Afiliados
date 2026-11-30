@@ -12,3 +12,12 @@ verify_jwt = false
 
 [functions.importar-candidatos]
 verify_jwt = false
+
+[functions.gerar-roteiro]
+verify_jwt = false
+
+[functions.gerar-narracao]
+verify_jwt = false
+
+[functions.importar-midia]
+verify_jwt = false
