@@ -22,9 +22,15 @@ Leia este arquivo antes de continuar o desenvolvimento.
 
 Todas as Edge Functions usam `verify_jwt = false` e validam o usuário no código (`_shared/servidor.ts → autenticar`).
 
+## Painel — etapa 1 (10/12/2026)
+
+`web/` (React 18 + Vite 5 + supabase-js, sem roteador: navegação por `#/tela/id`). Publicado pelo GitHub Pages (`.github/workflows/painel.yml`). Usa só a URL do projeto + chave publishable (padrão em `src/supabase.js`, sobrescrevível por `VITE_SUPABASE_URL` / `VITE_SUPABASE_PUBLISHABLE_KEY`).
+
+Telas prontas: login/criar conta/recuperar senha, criar workspace, Início (contadores + passo a passo), Pesquisar (Shopee pela API, ranking, escolher/descartar), Produtos (cadastro manual, imagens oficiais ou próprias com origem do direito, link de afiliado, gerar roteiro), Roteiros (editar, aprovar/rejeitar — editar volta para rascunho, gerar narração), Vídeos (montar no navegador, prévia, salvar, baixar, enviar para publicação), Publicar (legenda pronta para copiar, checklist de conformidade obrigatório, aprovação, instruções de postagem manual, marcar como publicado), Ajustes (Shopee salvar/testar, instruções da chave Gemini, nome da conta, senha).
+
 ## Pendente
 
-1. **Prompt 7 — painel** (React + JavaScript + Vite), em `web/` (hoje só tem `package.json` mínimo e `src/lib/montador/`). Telas: login, workspace, pesquisa/candidatos (ranking, comparação, selecionar), produtos (imagens, links, comissões), roteiros (gerar, revisar, aprovar), vídeos (gerar narração, montar no navegador, revisar/assistir), fila de publicação (manual com instruções, checklist de conformidade, aprovação), resultados (cliques, vendas, comissões, financeiro, desempenho), automações (iniciar/pausar/retomar), configurações (plataformas, categorias, frequência), integrações (Shopee). Frontend usa SOMENTE a URL do projeto + publishable/anon key.
+1. **Painel — etapa 2**: importação de planilha (TikTok Shop), resultados (cliques, vendas, comissões, financeiro, desempenho), automações (iniciar/pausar/retomar), configurações (categorias, frequência, pontuação), membros do workspace.
 2. **Prompt 6 — agendador na nuvem** (pg_cron chamando uma Edge Function que usa `backend_reservar_automacoes`).
 3. **Prompt 5 — TikTok**: fila manual com instruções já suportada pelo banco; APIs dependem de aprovação.
 
@@ -33,6 +39,7 @@ Todas as Edge Functions usam `verify_jwt = false` e validam o usuário no códig
 ```
 node --experimental-strip-types --test supabase/functions/_shared/tests/*.test.ts
 node --test web/src/lib/montador/quadros.test.js
+cd web && npm install && npm run dev   # painel local
 ```
 Testes SQL em `supabase/tests/` (Postgres local descartável: `local_stubs.sql` + `rls_local*.sql`).
 
